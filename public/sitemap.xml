@@ -92,6 +92,24 @@
     <lastmod>2026-06-22</lastmod>
   </url>
   <url>
+    <loc>https://thebamp.org/featured-stories/bamp-unveils-mural-banksy-exhibit-oakland</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <lastmod>2026-11-13</lastmod>
+    <image:image>
+      <image:loc>https://thebamp.org/images/press/banksy-mural-wide.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://thebamp.org/images/press/banksy-artists-painting.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://thebamp.org/images/press/banksy-mural-detail-dj.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://thebamp.org/images/press/banksy-crew-at-work.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://thebamp.org/featured-stories/our-stories-in-the-stars</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -140,24 +158,6 @@
     <lastmod>2026-11-24</lastmod>
     <image:image>
       <image:loc>https://thebamp.org/images/murals/community-eoydc-mural.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://thebamp.org/featured-stories/bamp-unveils-mural-banksy-exhibit-oakland</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <lastmod>2026-11-13</lastmod>
-    <image:image>
-      <image:loc>https://thebamp.org/images/press/banksy-mural-wide.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://thebamp.org/images/press/banksy-artists-painting.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://thebamp.org/images/press/banksy-mural-detail-dj.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://thebamp.org/images/press/banksy-crew-at-work.jpg</image:loc>
     </image:image>
   </url>
   <url>

@@ -36,13 +36,13 @@ const StoryRedirect = () => {
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <HelmetProvider>
+// Everything inside the router. Rendered by <App /> in the browser and by
+// src/entry-server.tsx (inside a StaticRouter) when pre-rendering pages at build time.
+export const AppContent = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
         <ScrollToTop />
         <Routes>
           <Route element={<Layout />}>
@@ -75,9 +75,15 @@ const App = () => (
           <Route path="/coming-soon" element={<ComingSoon />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
+);
+
+const App = () => (
+  <HelmetProvider>
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
   </HelmetProvider>
 );
 

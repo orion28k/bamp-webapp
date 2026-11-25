@@ -61,15 +61,6 @@ const encodePath = (p) => encodeURI(p);
 
 const entries = [...staticRoutes];
 
-for (const a of featured.artworks) {
-  entries.push({
-    path: `/featured-stories/${a.slug}`,
-    changefreq: "monthly",
-    priority: 0.7,
-    images: [a.image, a.image2].filter(Boolean),
-  });
-}
-
 for (const p of press.pressPosts) {
   entries.push({
     path: `/featured-stories/${p.slug}`,
@@ -77,6 +68,15 @@ for (const p of press.pressPosts) {
     priority: 0.6,
     lastmod: p.date,
     images: [p.coverImage, ...p.body.flatMap((b) => (b.type === "image" ? [b.src] : b.type === "imagePair" ? b.images.map((i) => i.src) : []))],
+  });
+}
+
+for (const a of featured.artworks) {
+  entries.push({
+    path: `/featured-stories/${a.slug}`,
+    changefreq: "monthly",
+    priority: 0.7,
+    images: [a.image, a.image2].filter(Boolean),
   });
 }
 
