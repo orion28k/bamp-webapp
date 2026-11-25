@@ -3,10 +3,48 @@ import { useRef, useEffect } from "react";
 import { Mail, MapPin, Clock, Instagram, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHero from "@/components/PageHero";
+import SEO from "@/components/SEO";
 
 const Contact = () => {
   return (
     <>
+      <SEO
+        title="Contact BAMP | Commission a Mural or Partner With Us"
+        description="Get in touch with the Bay Area Mural Program to commission a custom mural, launch a community art project, or explore corporate and brand partnership opportunities in Oakland."
+        canonical="/contact"
+        keywords="contact BAMP, commission mural Oakland, hire mural artist Bay Area, Bay Area Mural Program contact, mural partnership"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": ["LocalBusiness", "NonprofitOrganization"],
+          name: "Bay Area Mural Program",
+          alternateName: "BAMP",
+          url: "https://thebamp.org",
+          logo: "https://thebamp.org/bamp-logo.png",
+          image: "https://thebamp.org/images/heroes/IMG_1978.JPG",
+          description: "Award-winning nonprofit public art organization delivering large-scale murals for communities, schools, and partners across the Bay Area.",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Oakland",
+            addressRegion: "CA",
+            addressCountry: "US",
+          },
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: 37.8044,
+            longitude: -122.2712,
+          },
+          areaServed: ["Oakland", "San Francisco", "Bay Area", "California"],
+          contactPoint: {
+            "@type": "ContactPoint",
+            email: "camp@thebamp.org",
+            contactType: "customer service",
+          },
+          sameAs: [
+            "https://www.instagram.com/bamp_art",
+            "https://www.youtube.com/@UrbanArtistTalk",
+          ],
+        }}
+      />
       <PageHero
         title="Contact Us"
         subtitle="Get In Touch"

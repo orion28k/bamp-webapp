@@ -12,6 +12,7 @@ const navLinks = [
     submenu: [
       { label: "About Us", href: "/about" },
       { label: "Our Team", href: "/ourteam" },
+      { label: "Featured Stories", href: "/featured-stories" },
     ],
   },
   {
@@ -21,8 +22,10 @@ const navLinks = [
       { label: "Our Services", href: "/services" },
 { label: "Mural Tour", href: "/mural-tour" },
       { label: "Art & Solar Kenya", href: "/kenya" },
+      { label: "Art Clash", href: "/art-clash" },
     ]
   },
+  { label: "Gala", href: "/gala" },
   { label: "Gallery", href: "/gallery" },
   { label: "Join Us", href: "/join-us" },
   { label: "Contact", href: "/contact" },
@@ -190,7 +193,7 @@ export const Header = () => {
             exit={{ opacity: 0, height: 0 }}
             className="lg:hidden bg-background border-t border-border"
           >
-            <nav className="container mx-auto px-6 py-6 flex flex-col gap-2">
+            <nav className="container mx-auto px-6 py-6 flex flex-col gap-2" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 1.5rem)' }}>
               {navLinks.map((link) => (
                 <div key={link.label}>
                   {link.submenu ? (

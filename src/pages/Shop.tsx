@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ShoppingCart, Heart, Eye, Star, Filter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHero from "@/components/PageHero";
+import SEO from "@/components/SEO";
 
 const products = [
   {
@@ -98,6 +99,11 @@ const Shop = () => {
 
   return (
     <>
+      <SEO
+        title="Shop | BAMP Merchandise & Apparel | Bay Area Mural Program"
+        description="Shop BAMP merchandise and support public art in Oakland. Every purchase helps fund community murals, youth art programs, and public art installations across the Bay Area."
+        canonical="/shop"
+      />
       <PageHero
         title="Shop BAMP"
         subtitle="Support Our Mission"

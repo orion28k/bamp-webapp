@@ -1,13 +1,49 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Palette, Users, Building2, GraduationCap, Camera, Sparkles, Check } from "lucide-react";
+import { ArrowRight, Palette, Users, Building2, Camera, Sparkles, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHero from "@/components/PageHero";
+import SEO from "@/components/SEO";
 
 const Services = () => {
   return (
     <>
+      <SEO
+        title="Mural Services | Custom Murals, Community Art & Oakland Mural Tour | BAMP"
+        description="Commission a custom mural, launch a community art project, or join the Oakland Mural Tour. BAMP is insured, licensed, and experienced in large-scale mural production across the Bay Area."
+        canonical="/services"
+        keywords="mural services, custom mural Oakland, community mural Bay Area, school mural program, corporate mural installation, BAMP, Bay Area Mural Program"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          serviceType: "Mural Art Services",
+          name: "BAMP Mural Services",
+          description: "Custom mural commissions, community art projects, school murals, corporate installations, and the Downtown Oakland Mural Tour.",
+          url: "https://thebamp.org/services",
+          provider: {
+            "@type": "NonprofitOrganization",
+            name: "Bay Area Mural Program",
+            alternateName: "BAMP",
+            url: "https://thebamp.org",
+          },
+          areaServed: [
+            { "@type": "City", name: "Oakland", addressRegion: "CA" },
+            { "@type": "City", name: "San Francisco", addressRegion: "CA" },
+            { "@type": "State", name: "California" },
+          ],
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "BAMP Mural Services",
+            itemListElement: [
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom Mural Commission" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Community Mural Project" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "School Mural Program" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Corporate & Brand Mural Installation" } },
+            ],
+          },
+        }}
+      />
       <PageHero
         title="Our Services"
         subtitle="What We Offer"
@@ -49,7 +85,8 @@ const ServicesGrid = () => {
       title: "Indoor Installation",
       description: "Transform your interior space with custom murals and vinyl installations that elevate your environment and reflect your brand identity.",
       features: ["Vinyl installation", "Custom mural design", "Brand integration", "Commercial & residential"],
-      image: "/images/murals/mural-screenshot-3.png",
+      image: "/images/murals/community-e-14-eatery.jpeg",
+      imagePosition: "center 25%",
       comingSoon: false,
     },
     {
@@ -57,16 +94,9 @@ const ServicesGrid = () => {
       title: "Oakland Mural Tour",
       description: "Experience Oakland's vibrant street art scene with a guided tour of BAMP's most iconic murals. Learn the stories behind the art and the communities they represent.",
       features: ["Guided walking tour", "Artist stories & history", "Photo opportunities", "Community connection"],
-      image: "/images/murals/activism-blackliberationwalkingtour.jpeg",
+      image: "/images/murals/sports-all-star-bamp-timothy-b-2.jpeg",
       comingSoon: false,
-    },
-    {
-      icon: GraduationCap,
-      title: "BAMP Camp",
-      description: "An immersive art camp experience for young creatives to learn mural techniques, develop their artistic voice, and collaborate on real community projects.",
-      features: ["Hands-on mural painting", "Artist mentorship", "Creative workshops", "Community project participation"],
-      image: "/images/murals/IMG_1136.jpg",
-      comingSoon: true,
+      href: "/mural-tour",
     },
   ];
 
@@ -91,19 +121,21 @@ const ServicesGrid = () => {
           </p>
         </motion.div>
 
-        <div className="flex flex-wrap justify-center gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {services.map((service, index) => (
             <motion.div
               key={service.title}
               initial={{ opacity: 0, y: 40 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className={`bg-card rounded-2xl overflow-hidden shadow-lg w-full md:w-[calc(50%-1rem)] ${index < 3 ? "lg:w-[calc(33.333%-1.34rem)]" : "lg:w-[calc(50%-1rem)]"}`}
+              className="bg-card rounded-2xl overflow-hidden shadow-lg"
             >
-              <div className="relative h-48 overflow-hidden">
+              <div className="relative h-56 overflow-hidden">
                 <img
                   src={service.image}
                   alt={service.title}
+                  loading="lazy"
+                  style={service.imagePosition ? { objectPosition: service.imagePosition } : undefined}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
@@ -113,7 +145,7 @@ const ServicesGrid = () => {
                   </div>
                 </div>
               </div>
-              <div className="p-6 flex flex-col h-[calc(100%-12rem)]">
+              <div className="p-6 flex flex-col h-[calc(100%-14rem)]">
                 <h3 className="font-display text-xl font-bold text-foreground mb-3">
                   {service.title}
                 </h3>
@@ -135,7 +167,7 @@ const ServicesGrid = () => {
                       Coming Soon
                     </span>
                   ) : (
-                    <Link to="/contact">
+                    <Link to={service.href ?? "/contact"}>
                       <Button variant="outline" size="sm" className="rounded-full group">
                         Get Started
                         <ArrowRight className="ml-1.5 w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />

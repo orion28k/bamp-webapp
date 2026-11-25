@@ -118,6 +118,7 @@ export default {
         "scale-in": "scale-in 0.5s ease-out forwards",
         "float": "float 3s ease-in-out infinite",
         "marquee": "marquee 30s linear infinite",
+        "marquee-slow": "marquee 60s linear infinite",
         "paint-stroke": "paint-stroke 2s ease-out forwards",
         "brush-reveal": "brush-reveal 1s ease-out forwards",
       },

@@ -1,10 +1,10 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { MapPin, Route, Users, ArrowRight, ExternalLink, Building2 } from "lucide-react";
+import { MapPin, Route, Users, ExternalLink, Building2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import PageHero from "@/components/PageHero";
+import SEO from "@/components/SEO";
 
 /* ─── FADE-IN WRAPPER ─────────────────────────────────────────────── */
 
@@ -39,9 +39,10 @@ const muralStops = [
     number: 1,
     address: "1721 Broadway",
     title: "OAKSTOP",
-    artists: "Andre Jahmora / Abba Yahudah",
+    artists: "Abba Yahudah",
     org: "",
-    image: "/images/misc/IMG_4653.jpeg",
+    image: "/images/misc/oakstop-logo.png",
+    imageBg: "bg-white",
   },
   {
     number: 2,
@@ -122,6 +123,39 @@ const muralStops = [
 const MuralTour = () => {
   return (
     <>
+      <SEO
+        title="Downtown Oakland Mural Tour | 10-Stop Walking Tour on Broadway | BAMP"
+        description="Walk Oakland's Broadway corridor and discover 10 large-scale murals by local and nationally recognized artists. A free self-guided experience from 13th to 23rd Street. Guided tour registration coming soon."
+        canonical="/mural-tour"
+        keywords="Oakland mural tour, Broadway corridor murals, downtown Oakland art walk, BAMP mural tour, free walking tour Oakland, public art Oakland"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "TouristAttraction",
+          name: "Downtown Oakland Mural Tour",
+          description: "A free self-guided walking tour along Oakland's Broadway corridor featuring 10 large-scale murals by local and nationally recognized artists, from 13th to 23rd Street.",
+          url: "https://thebamp.org/mural-tour",
+          isAccessibleForFree: true,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Broadway",
+            addressLocality: "Oakland",
+            addressRegion: "CA",
+            addressCountry: "US",
+          },
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: 37.8044,
+            longitude: -122.2712,
+          },
+          touristType: ["Art Lovers", "Community Members", "Tourists"],
+          organizer: {
+            "@type": "NonprofitOrganization",
+            name: "Bay Area Mural Program",
+            alternateName: "BAMP",
+            url: "https://thebamp.org",
+          },
+        }}
+      />
       <PageHero
         title="Downtown Oakland Mural Tour"
         subtitle="10-Stop Walk on Broadway"
@@ -150,18 +184,15 @@ const EarlyCTA = () => (
             Ready to walk the tour?
           </p>
           <p className="text-black text-sm mt-1">
-            Sign up to join our May 1st mural tour today!
+            Registration for our next guided mural tour is coming soon. Stay tuned!
           </p>
         </div>
-        <Link to="/mural-tour/register" className="flex-shrink-0">
-          <Button
-            size="lg"
-            className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold px-8 rounded-full group"
-          >
-            Register for the Tour
-            <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-          </Button>
-        </Link>
+        <span
+          aria-disabled="true"
+          className="flex-shrink-0 inline-flex items-center bg-primary text-primary-foreground font-semibold px-8 h-11 rounded-full cursor-default"
+        >
+          Coming Soon
+        </span>
       </div>
     </div>
   </section>
@@ -327,13 +358,13 @@ const MuralStopsSection = () => {
               return (
                 <FadeIn key={stop.number} delay={i * 0.04}>
                   <div className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-bamp-charcoal/8 hover:border-primary/20 transition-all duration-300 h-full flex flex-col">
-                    <div className="relative aspect-video overflow-hidden">
+                    <div className={`relative aspect-video overflow-hidden ${stop.imageBg ?? ""}`}>
                       <img
                         src={stop.image}
                         alt={stop.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        style={stop.imageBg ? { objectFit: "contain", padding: "1rem" } : undefined}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                       <div className="absolute top-3 left-3 w-9 h-9 rounded-full bg-primary flex items-center justify-center shadow-lg">
                         <span className="font-accent text-base text-white leading-none">{stop.number}</span>
                       </div>
@@ -344,7 +375,7 @@ const MuralStopsSection = () => {
                       )}
                       {stop.address && (
                         <div className="absolute bottom-3 left-3">
-                          <span className="font-body text-xs text-white/80 flex items-center gap-1">
+                          <span className={`font-body text-xs flex items-center gap-1 ${stop.imageBg ? "text-black" : "text-white/80"}`}>
                             <MapPin className="w-3 h-3" />
                             {stop.address}
                           </span>
@@ -470,19 +501,17 @@ const RegisterCTA = () => {
             Join the Mural Tour
           </h2>
           <p className="text-white text-lg md:text-xl mb-10 leading-relaxed max-w-2xl mx-auto">
-            Register to secure your spot on an upcoming guided tour.
+            Registration for our next guided tour is coming soon. Check back
+            here for dates and details.
           </p>
 
           <div className="flex justify-center mb-10">
-            <Link to="/mural-tour/register">
-              <Button
-                size="lg"
-                className="bg-white text-primary hover:bg-white/90 font-semibold px-8 py-6 rounded-full text-lg group"
-              >
-                Register for the Tour
-                <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </Link>
+            <span
+              aria-disabled="true"
+              className="inline-flex items-center bg-white text-primary font-semibold px-8 py-3 rounded-full text-lg cursor-default"
+            >
+              Coming Soon
+            </span>
           </div>
 
           <div

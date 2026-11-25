@@ -1,44 +1,8 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight, Trophy, Users, Palette, Music, Calendar, MapPin } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Trophy, Users, Palette, Music } from "lucide-react";
 import PageHero from "@/components/PageHero";
-
-const pastEvents = [
-  {
-    id: 1,
-    title: "Art Clash 2025",
-    winner: "Anthony Jimenez",
-    location: "BLOC15 Oakland",
-    image: "/images/murals/IMG_0011.jpeg",
-    description: "BAMP partnered with the Oakland Ballers and Visit Oakland to celebrate Oakland's culture through live painting, music, and community engagement.",
-  },
-  {
-    id: 2,
-    title: "Art Clash 2024",
-    winner: "Community Champion",
-    location: "Oakland",
-    image: "/images/murals/IMG_0013.jpeg",
-    description: "A vibrant celebration of local talent featuring live art battles and community engagement.",
-  },
-  {
-    id: 3,
-    title: "Art Clash 2023",
-    winner: "Featured Artist",
-    location: "Bay Area",
-    image: "/images/murals/IMG_2493.jpeg",
-    description: "Artists from across the Bay Area competed in this exciting live art competition.",
-  },
-  {
-    id: 4,
-    title: "Art Clash 2021",
-    winner: "BAMP Collective",
-    location: "East Oakland",
-    image: "/images/murals/photo-jun-19-2021.jpg",
-    description: "A landmark event celebrating community art and the artists who make it happen.",
-  },
-];
+import SEO from "@/components/SEO";
 
 const featuredArtists = [
   "Angel Jesus Perez",
@@ -46,23 +10,34 @@ const featuredArtists = [
   "Joaquin Tinh",
   "Janaeah Nieto",
   "Lizzy Kramer",
+  "Girl Mobb",
+  "Nae$",
+  "Anthony Jimenez",
+  "DJ Ignacia",
 ];
 
 const ArtClash = () => {
   return (
     <>
+      <SEO
+        title="Art Clash | Live Art Battle in Oakland | Bay Area Mural Program"
+        description="Art Clash is BAMP's live art battle in Oakland, where artists compete head-to-head, communities connect, and creativity comes alive. See the 2025 recap."
+        canonical="/art-clash"
+        ogImage="https://thebamp.org/images/murals/art_clash.jpg"
+        keywords="Art Clash, live art battle, Oakland art event, live painting competition, BAMP, Bay Area Mural Program"
+      />
       <PageHero
         title="Art Clash"
         subtitle="Live Art Battle"
         description="Where artists compete, communities connect, and creativity comes alive."
         backgroundImage="/images/murals/IMG_3631.jpeg"
         breadcrumbs={[{ label: "Art Clash", href: "/art-clash" }]}
+        imagePosition="center 20%"
       />
 
       <AboutSection />
       <LatestEvent />
-      <PastEvents events={pastEvents} />
-      <CTASection />
+      <BattleImage />
     </>
   );
 };
@@ -95,7 +70,7 @@ const AboutSection = () => {
   ];
 
   return (
-    <section ref={ref} className="py-24 bg-background">
+    <section ref={ref} className="pt-24 pb-10 bg-white">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -103,9 +78,6 @@ const AboutSection = () => {
           transition={{ duration: 0.8 }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <span className="text-primary font-semibold uppercase tracking-widest text-sm mb-4 block">
-            What Is Art Clash?
-          </span>
           <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-6">
             Live Art. Real Competition.
             <span className="text-primary"> Unforgettable Experience.</span>
@@ -126,18 +98,13 @@ const AboutSection = () => {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               className="text-center"
             >
-              <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-6">
-                <feature.icon className="w-8 h-8 text-primary" />
-              </div>
-              <h3 className="font-display text-xl font-bold text-foreground mb-3">
+              <h3 className="font-display text-3xl font-bold text-foreground">
                 {feature.title}
               </h3>
-              <p className="text-black leading-relaxed">
-                {feature.description}
-              </p>
             </motion.div>
           ))}
         </div>
+
       </div>
     </section>
   );
@@ -148,219 +115,141 @@ const LatestEvent = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="py-24 bg-secondary">
-      <div className="container mx-auto px-6">
+    <section ref={ref} className="py-24 bg-white">
+      <div className="container mx-auto px-6 max-w-4xl">
+
+        {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center mb-12"
         >
-          <span className="text-primary font-semibold uppercase tracking-widest text-sm mb-4 block">
-            Latest Event
-          </span>
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-secondary-foreground">
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-black">
             Art Clash 2025 Recap
           </h2>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative"
-          >
-            <div className="relative overflow-hidden rounded-2xl">
-              <img
-                src="/images/murals/IMG_0011.jpeg"
-                alt="Art Clash 2025"
-                className="w-full aspect-video object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-bamp-charcoal/60 to-transparent" />
-              <div className="absolute bottom-6 left-6">
-                <span className="inline-block px-4 py-2 bg-primary text-primary-foreground font-semibold rounded-full">
-                  <Trophy className="w-4 h-4 inline mr-2" />
-                  Winner: Anthony Jimenez
-                </span>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.3 }}
-          >
-            <p className="text-secondary-foreground/80 text-lg leading-relaxed mb-6">
-              The Bay Area Mural Program (BAMP) partnered with the Oakland Ballers,
-              Visit Oakland, and local artists to celebrate Oakland's culture through
-              live painting, music, and community engagement.
-            </p>
-
-            <div className="space-y-4 mb-8">
-              <div className="flex items-center gap-3 text-secondary-foreground/70">
-                <MapPin className="w-5 h-5 text-primary" />
-                <span>BLOC15 Oakland</span>
-              </div>
-              <div className="flex items-center gap-3 text-secondary-foreground/70">
-                <Music className="w-5 h-5 text-primary" />
-                <span>Performances by The Yee Section and Zoe Boston</span>
-              </div>
-            </div>
-
-            <div className="mb-8">
-              <h4 className="font-display text-lg font-bold text-secondary-foreground mb-4">
-                Featured Artists
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                {featuredArtists.map((artist) => (
-                  <span
-                    key={artist}
-                    className="px-4 py-2 bg-card/20 text-secondary-foreground rounded-full text-sm"
-                  >
-                    {artist}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-4">
-              <div className="px-4 py-2 bg-primary/10 rounded-lg">
-                <span className="text-sm text-primary font-medium">Live Mural Creation</span>
-              </div>
-              <div className="px-4 py-2 bg-primary/10 rounded-lg">
-                <span className="text-sm text-primary font-medium">Pop-up Gallery</span>
-              </div>
-              <div className="px-4 py-2 bg-primary/10 rounded-lg">
-                <span className="text-sm text-primary font-medium">Live Auction</span>
-              </div>
-              <div className="px-4 py-2 bg-primary/10 rounded-lg">
-                <span className="text-sm text-primary font-medium">Food & Drinks</span>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const PastEvents = ({ events }: { events: typeof pastEvents }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  return (
-    <section ref={ref} className="py-24 bg-background">
-      <div className="container mx-auto px-6">
+        {/* Main image */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center max-w-3xl mx-auto mb-16"
+          transition={{ duration: 0.8, delay: 0.15 }}
+          className="relative overflow-hidden mb-8"
         >
-          <span className="text-primary font-semibold uppercase tracking-widest text-sm mb-4 block">
-            Look Back
-          </span>
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground">
-            Previous Art Clashes
-          </h2>
+          <img
+            src="/images/murals/art_clash.jpg"
+            alt="Art Clash 2025"
+            className="w-full h-[600px] object-cover"
+          />
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {events.map((event, index) => (
-            <motion.div
-              key={event.id}
-              initial={{ opacity: 0, y: 40 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="group"
-            >
-              <div className="relative overflow-hidden rounded-2xl mb-4">
-                <img
-                  src={event.image}
-                  alt={event.title}
-                  className="w-full aspect-video object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-bamp-charcoal/40 group-hover:bg-bamp-charcoal/20 transition-colors" />
-                <div className="absolute bottom-4 left-4">
-                  <span className="px-3 py-1 bg-primary text-primary-foreground text-xs font-medium rounded-full">
-                    <Trophy className="w-3 h-3 inline mr-1" />
-                    {event.winner}
-                  </span>
-                </div>
-              </div>
-              <h3 className="font-display text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                {event.title}
-              </h3>
-              <p className="text-black text-sm flex items-center gap-2 mb-2">
-                <MapPin className="w-4 h-4" />
-                {event.location}
-              </p>
-              <p className="text-black text-sm">
-                {event.description}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const CTASection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  return (
-    <section ref={ref} className="py-24 bg-primary relative overflow-hidden">
-      <div className="absolute inset-0">
-        <img
-          src="/images/murals/IMG_1135.jpg"
-          alt=""
-          className="w-full h-full object-cover opacity-20"
-        />
-      </div>
-
-      <div className="container mx-auto px-6 relative z-10">
+        {/* Featured Artists */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center max-w-3xl mx-auto"
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="mb-10"
         >
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-primary-foreground mb-6">
-            Want to Participate in Art Clash?
-          </h2>
-          <p className="text-white text-lg md:text-xl mb-10">
-            Whether you're an artist looking to compete, a sponsor, or just want to attend
-            the next event, we'd love to hear from you.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/contact">
-              <Button
-                size="lg"
-                className="bg-white text-primary hover:bg-white/90 font-semibold px-8 py-6 rounded-full text-lg group"
+          <h4 className="font-display text-2xl font-bold text-black mb-4">
+            Featured Artists
+          </h4>
+          <div className="flex flex-wrap gap-2">
+            {featuredArtists.map((artist) => (
+              <span
+                key={artist}
+                className="px-4 py-2 bg-black/10 text-black rounded-full text-base"
               >
-                Get In Touch
-                <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </Link>
-            <Link to="/gallery">
-              <Button
-                size="lg"
-                variant="outline"
-                className="bg-transparent border-2 border-white text-white hover:bg-white/10 font-semibold px-8 py-6 rounded-full text-lg"
-              >
-                <Calendar className="mr-2" />
-                View Gallery
-              </Button>
-            </Link>
+                {artist}
+              </span>
+            ))}
           </div>
         </motion.div>
+
+        {/* Body text */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="mb-10"
+        >
+          <p className="text-black text-lg leading-relaxed mb-4">
+            The Bay Area Mural Program (BAMP) partnered with the Oakland Ballers and Visit Oakland
+            to celebrate Oakland's culture at BLOC15 Oakland. The event brought together the community
+            through live mural creation, a pop-up gallery, live auction, and food & drinks.
+          </p>
+          <p className="text-black text-lg leading-relaxed">
+            The night was energized by live performances from <span className="font-semibold">The Yee Section</span> and <span className="font-semibold">Zoe Boston</span>,
+            making it an unforgettable evening of art, music, and community.
+          </p>
+        </motion.div>
+
+        {/* Second image */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="relative overflow-hidden max-w-sm mx-auto"
+        >
+          <img
+            src="/images/murals/IMG_9277.jpg"
+            alt="Art Clash 2025"
+            className="w-full object-cover"
+          />
+          <div className="absolute bottom-6 left-6">
+            <span className="inline-block px-4 py-2 bg-primary text-primary-foreground font-semibold rounded-full">
+              <Trophy className="w-4 h-4 inline mr-2" />
+              Winner: Anthony Jimenez
+            </span>
+          </div>
+        </motion.div>
+
+        {/* Post-image body */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="mt-10"
+        >
+          <p className="text-black text-lg leading-relaxed mb-4">
+            Thank you to all who participated in the event!
+          </p>
+          <p className="text-black text-lg leading-relaxed">
+            Congratulations to our winner Anthony Jimenez! Follow him on Instagram{" "}
+            <a
+              href="https://www.instagram.com/anthonyisjim"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary font-semibold hover:underline"
+            >
+              @anthonyisjim
+            </a>{" "}
+            or visit his website{" "}
+            <a
+              href="https://www.anthonyjimenezart.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary font-semibold hover:underline"
+            >
+              anthonyjimenezart.com
+            </a>
+            .
+          </p>
+        </motion.div>
+
       </div>
     </section>
   );
 };
+
+const BattleImage = () => (
+  <section>
+    <img
+      src="/images/murals/art_clash_battle.png"
+      alt="Art Clash live battle"
+      className="w-full object-cover"
+    />
+  </section>
+);
 
 export default ArtClash;

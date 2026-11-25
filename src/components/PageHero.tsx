@@ -9,9 +9,11 @@ interface PageHeroProps {
   backgroundImage?: string;
   breadcrumbs?: { label: string; href: string }[];
   imagePosition?: string;
+  imageScale?: number;
+  children?: React.ReactNode;
 }
 
-const PageHero = ({ title, subtitle, description, backgroundImage, breadcrumbs, imagePosition = "center calc(69%)" }: PageHeroProps) => {
+const PageHero = ({ title, subtitle, description, backgroundImage, breadcrumbs, imagePosition = "center calc(69%)", imageScale = 1, children }: PageHeroProps) => {
   return (
     <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden pt-20">
       {/* Background */}
@@ -21,7 +23,7 @@ const PageHero = ({ title, subtitle, description, backgroundImage, breadcrumbs, 
             src={backgroundImage}
             alt=""
             className="w-full h-full object-cover"
-            style={{ objectPosition: imagePosition }}
+            style={{ objectPosition: imagePosition, transform: `scale(${imageScale})` }}
           />
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-bamp-charcoal via-secondary to-bamp-charcoal" />
@@ -91,6 +93,17 @@ const PageHero = ({ title, subtitle, description, backgroundImage, breadcrumbs, 
           transition={{ duration: 0.8, delay: 0.5 }}
           className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-8"
         />
+
+        {children && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.7 }}
+            className="mt-8"
+          >
+            {children}
+          </motion.div>
+        )}
       </div>
     </section>
   );

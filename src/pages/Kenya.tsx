@@ -4,10 +4,16 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Sun, Palette, Users, Heart, Globe, Zap, HandHeart, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHero from "@/components/PageHero";
+import SEO from "@/components/SEO";
 
 const Kenya = () => {
   return (
     <>
+      <SEO
+        title="Art + Solar Kenya | International Mural Initiative | BAMP"
+        description="BAMP's Art + Solar Kenya initiative brings Bay Area BIPOC artists into global cultural exchange, delivering mural installations and solar energy to rural schools in Kenya since 2024."
+        canonical="/kenya"
+      />
       <PageHero
         title="Art + Solar Kenya"
         subtitle="International Initiative"

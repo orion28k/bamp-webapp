@@ -34,12 +34,13 @@ export const Footer = () => {
     { label: "About Us", href: "/about" },
     { label: "Our Services", href: "/services" },
     { label: "Gallery", href: "/gallery" },
+    { label: "Featured Stories", href: "/featured-stories" },
     { label: "Newsletter", href: "/join-us" },
   ];
 
   const supportLinks = [
     { label: "Donate", href: "/donate" },
-    { label: "Volunteer", href: "/join-the-team" },
+    { label: "Volunteer", href: "/volunteer" },
     { label: "Partner With Us", href: "/contact" },
     { label: "Commission a Mural", href: "/services" },
   ];

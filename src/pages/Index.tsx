@@ -3,6 +3,8 @@ import { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Play, Paintbrush, Building2, Heart, Users, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { featuredStories, storyHref } from "@/data/featuredStories";
+import SEO from "@/components/SEO";
 
 // Hero Carousel
 const SLIDE_INTERVAL = 6000;
@@ -11,6 +13,9 @@ interface HeroSlide {
   id: string;
   bg: string;
   bgPosition: string;
+  bgAlt: string;
+  /** Optional multi-image background, shown side by side (e.g. a triptych). */
+  bgPanels?: { src: string; position?: string }[];
   flipBg?: boolean;
   subtitle?: string;
   titleLine1: string;
@@ -22,38 +27,57 @@ interface HeroSlide {
 
 const heroSlides: HeroSlide[] = [
   {
+    id: "valkyries",
+    bg: "/images/murals/sports-illuminaries-valkyries.png",
+    bgPosition: "center center",
+    bgAlt: "BAMP's three Golden State Valkyries murals in Oakland and San Francisco",
+    bgPanels: [
+      { src: "/images/murals/sports-valkieriesunitedplayas1.jpg", position: "center 40%" },
+      { src: "/images/murals/sports-illuminaries-valkyries.png", position: "35% center" },
+      { src: "/images/murals/IMG_3342.jpg", position: "center 45%" },
+    ],
+    subtitle: "Congratulations, Golden State Valkyries",
+    titleLine1: "WNBA",
+    titleGradient: "Champions",
+    description:
+      "BAMP congratulates the Golden State Valkyries on their championship win! We're proud to have painted murals celebrating this team and its fans, and we're cheering along with the whole Bay Area.",
+    ctas: [{ label: "See Our Sports Murals", href: "/gallery" }],
+  },
+  {
+    id: "gala",
+    bg: "/images/gala/gala-2023-ballroom.jpg",
+    bgPosition: "center 40%",
+    bgAlt: "Guests gathered in the ballroom at BAMP's 2023 Oakland Artist Gala",
+    subtitle: "Coming Soon: 2028 Gala",
+    titleLine1: "The Oakland",
+    titleGradient: "Artist Gala",
+    description:
+      "Oakland's Art. Oakland's Impact. Our Community. Help us bring back the gala celebrating the artists and organizers making a lasting impact through public art.",
+    ctas: [{ label: "Learn More", href: "/gala" }],
+  },
+  {
     id: "bamp",
     bg: "/images/heroes/21964FB4-DC59-4088-888E-4F4B631B9145.jpeg",
     bgPosition: "center center",
+    bgAlt: "BAMP artists painting a large-scale community mural in Oakland, CA",
     flipBg: true,
     titleLine1: "We Are The",
     titleGradient: "Bay Area",
     titleLine3: "Mural Program",
     description:
-      "The Bay Area Mural Program is an award-winning nonprofit public art organization delivering large-scale murals for communities, schools, and global brands including the NBA, Golden State Warriors, Valkyries, Jordan Brand, Rakuten, Amazon, and YMCA.",
-    ctas: [{ label: "View Our Work", href: "/gallery" }],
+      "The Bay Area Mural Program is an award-winning nonprofit public art organization delivering large-scale murals for communities, schools, and partners across the Bay Area and beyond.",
+    ctas: [{ label: "Featured Stories", href: "/featured-stories" }],
   },
   {
-    id: "camp",
-    bg: "/images/murals/bamp-camp-kids-painting.webp",
+    id: "gallery",
+    bg: "/images/murals/All Star BAMP Timothy B .jpeg",
     bgPosition: "center center",
-    subtitle: "Summer 2026",
-    titleLine1: "Introducing",
-    titleGradient: "BAMP Camp",
+    bgAlt: "NBA All-Star mural by BAMP artist Timothy B. painted for NBA All-Star Weekend in San Francisco",
+    titleLine1: "",
+    titleGradient: "Gallery",
     description:
-      "Join us this summer for a four-week hands-on program where youth ages 5–13 create real public art alongside professional muralists. Space is limited — register early.",
-    ctas: [{ label: "Learn More", href: "/bamp-camp" }],
-  },
-  {
-    id: "tour",
-    bg: "/images/heroes/IMG_1978.JPG",
-    bgPosition: "center center",
-    subtitle: "Downtown Oakland",
-    titleLine1: "Join Our",
-    titleGradient: "Mural Tour",
-    description:
-      "Walk Oakland's Broadway corridor and discover 10 large-scale murals by local and nationally recognized artists. A free self-guided walking experience through the heart of Oakland.",
-    ctas: [{ label: "Register Now", href: "/mural-tour/register" }],
+      "We have created over 100 murals and counting throughout the California area. Tap to see more.",
+    ctas: [{ label: "View Murals", href: "/gallery" }],
   },
 ];
 
@@ -91,12 +115,26 @@ const Hero = () => {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.9 }}
         >
-          <img
-            src={slide.bg}
-            alt=""
-            className="w-full h-full object-cover"
-            style={{ objectPosition: slide.bgPosition, transform: slide.flipBg ? "scaleX(-1)" : undefined }}
-          />
+          {slide.bgPanels ? (
+            <div className="w-full h-full grid grid-cols-1 md:grid-cols-3" role="img" aria-label={slide.bgAlt}>
+              {slide.bgPanels.map((panel, i) => (
+                <img
+                  key={panel.src}
+                  src={panel.src}
+                  alt=""
+                  className={`w-full h-full object-cover ${i > 0 ? "hidden md:block" : ""}`}
+                  style={{ objectPosition: panel.position ?? "center center" }}
+                />
+              ))}
+            </div>
+          ) : (
+            <img
+              src={slide.bg}
+              alt={slide.bgAlt}
+              className="w-full h-full object-cover"
+              style={{ objectPosition: slide.bgPosition, transform: slide.flipBg ? "scaleX(-1)" : undefined }}
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-r from-bamp-charcoal/80 via-bamp-charcoal/60 to-bamp-charcoal/40" />
           <div className="absolute inset-0 bg-gradient-to-t from-bamp-charcoal/70 via-transparent to-transparent" />
         </motion.div>
@@ -273,7 +311,11 @@ const AboutSection = () => {
             <span className="text-primary"> Public Art Organization</span>
           </h2>
           <p className="text-black text-lg leading-relaxed">
-            Since our founding, BAMP has completed over 100 murals across the Bay Area, partnering with organizations such as the Golden State Warriors, Rakuten, and YMCA while remaining rooted in neighborhood collaboration. We collaborate with local leaders, schools, and national brands to create murals that reflect the identity and priorities of each project.
+            Since our founding, BAMP has completed over 100 murals across the Bay Area, partnering with organizations such as the{" "}
+            <a href="https://www.nba.com/warriors" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 hover:text-primary/80 transition-colors">Golden State Warriors</a>,{" "}
+            <a href="https://global.rakuten.com/corp/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 hover:text-primary/80 transition-colors">Rakuten</a>, and{" "}
+            <a href="https://www.ymcaeastbay.org/health-and-fitness/oakland-ymca?date=2026-06-03&page=1&sort=ASC__start_date" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 hover:text-primary/80 transition-colors">YMCA</a>{" "}
+            while remaining rooted in neighborhood collaboration. We collaborate with local leaders, schools, and national brands to create murals that reflect the identity and priorities of each project.
           </p>
         </motion.div>
 
@@ -289,6 +331,7 @@ const AboutSection = () => {
                   <img
                     src={feature.image}
                     alt={feature.title}
+                    loading="lazy"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -390,6 +433,7 @@ const YouTubeVideosSection = () => {
                 <img
                   src={video.thumbnail}
                   alt={video.title}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-bamp-charcoal/0 group-hover:bg-bamp-charcoal/50 transition-colors duration-500" />
@@ -436,29 +480,6 @@ const FeaturedWork = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const artworks = [
-    {
-      src: "/images/murals/activism-angeladavis.jpg",
-      alt: "Angela Davis portrait mural",
-      category: "Activism",
-    },
-    {
-      src: "/images/murals/community-rosa-parks-center-2.jpg",
-      alt: "Rosa Parks Center mural",
-      category: "Community",
-    },
-    {
-      src: "/images/murals/sports-stephcurry3pt.jpeg",
-      alt: "Steph Curry 3-point record mural",
-      category: "Sports",
-    },
-    {
-      src: "/images/murals/schools-rosaparkcener8.jpg",
-      alt: "Rosa Park Center mural",
-      category: "Schools",
-    },
-  ];
-
   return (
     <section id="gallery" ref={ref} className="py-24 lg:py-32 bg-background">
       <div className="container mx-auto px-6">
@@ -469,50 +490,59 @@ const FeaturedWork = () => {
           className="text-center max-w-3xl mx-auto mb-16"
         >
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
-            Featured Artwork
+            Featured Stories
           </h2>
           <p className="text-black text-lg leading-relaxed">
             Explore a selection of BAMP's public art projects across Oakland and the greater Bay Area, from neighborhood schools to NBA All-Star installations.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {artworks.map((artwork, index) => (
-            <Link
-              key={artwork.src}
-              to={`/gallery?image=${encodeURIComponent(artwork.src)}`}
-            >
+      </div>
+
+      {/* Wider than .container so each tile is ~1.25x its old size on large screens */}
+      <div className="mx-auto px-6 max-w-[1660px]">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          {featuredStories.slice(0, 4).map((story, index) => (
+            <Link key={story.slug} to={storyHref(story.slug)} aria-label={story.title}>
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={isInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="relative group cursor-pointer overflow-hidden rounded-2xl aspect-square"
               >
-                <img
-                  src={artwork.src}
-                  alt={artwork.alt}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-bamp-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="absolute bottom-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                  <span className="inline-block px-3 py-1 bg-primary text-primary-foreground text-sm font-medium rounded-full">
-                    {artwork.category}
+                {story.image ? (
+                  <img
+                    src={story.image}
+                    alt={story.imageAlt}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-bamp-charcoal flex items-center justify-center">
+                    <span className="font-accent text-white/30 text-xs tracking-widest uppercase text-center px-2">Image Coming Soon</span>
+                  </div>
+                )}
+                <div className="absolute inset-0 bg-bamp-charcoal/60 flex items-center justify-center p-6 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300">
+                  <span className="font-body text-bamp-gold text-base lg:text-lg font-semibold leading-snug line-clamp-3 drop-shadow-md text-center">
+                    {story.title}
                   </span>
                 </div>
               </motion.div>
             </Link>
           ))}
         </div>
+      </div>
 
+      <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.5 }}
           className="mt-12 text-center"
         >
-          <Link to="/gallery">
+          <Link to="/featured-stories">
             <Button variant="outline" className="rounded-full px-8 py-6 group">
-              View Full Gallery
+              View Featured Stories
               <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
           </Link>
@@ -521,6 +551,7 @@ const FeaturedWork = () => {
     </section>
   );
 };
+
 
 // Partners Section
 const Partners = () => {
@@ -560,7 +591,7 @@ const Partners = () => {
         <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-muted to-transparent z-10" />
         <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-muted to-transparent z-10" />
         
-        <div className="flex animate-marquee">
+        <div className="flex w-max animate-marquee md:animate-marquee-slow">
           {[...partners, ...partners].map((partner, index) => (
             <div
               key={`${partner.name}-${index}`}
@@ -569,108 +600,11 @@ const Partners = () => {
               <img
                 src={partner.logo}
                 alt={partner.name}
+                loading="lazy"
                 className="max-w-full max-h-full object-contain"
               />
             </div>
           ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-// BAMP Camp Section
-const BampCampSection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  const highlights = [
-    { label: "Ages", value: "5 – 13" },
-    { label: "Dates", value: "June 7 – July 3" },
-    { label: "Hours", value: "9 AM – 1 PM" },
-    { label: "Days", value: "Mon – Fri" },
-  ];
-
-  return (
-    <section ref={ref} className="py-14 lg:py-20 relative overflow-hidden bg-primary">
-      {/* Subtle texture overlay */}
-      <div className="absolute inset-0 opacity-[0.08] pointer-events-none" style={{
-        backgroundImage: "radial-gradient(circle at 2px 2px, #fff 1px, transparent 0)",
-        backgroundSize: "28px 28px",
-      }} />
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Text side */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8 }}
-          >
-            <span className="text-white font-semibold uppercase tracking-widest text-sm mb-4 block">
-              Summer 2026
-            </span>
-            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-              Introducing BAMP Camp
-            </h2>
-            <p className="text-white text-lg leading-relaxed mb-8">
-              A four-week hands-on program where youth ages 5–13 create real public art, explore Oakland's culture, and develop their artistic voice alongside professional muralists. Space is limited.
-            </p>
-
-            {/* Stats row */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
-              {highlights.map((h, i) => (
-                <motion.div
-                  key={h.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.2 + i * 0.07 }}
-                  className="rounded-xl px-4 py-4 text-center border border-white/15 bg-white"
-                >
-                  <div className="font-accent text-xl text-primary leading-none mb-1">{h.value}</div>
-                  <div className="text-black text-xs uppercase tracking-wider font-bold">{h.label}</div>
-                </motion.div>
-              ))}
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.5 }}
-            >
-              <Link to="/bamp-camp">
-                <Button
-                  size="lg"
-                  className="bg-white hover:bg-white/90 text-primary font-semibold px-8 py-6 rounded-full text-lg group"
-                >
-                  About BAMP Camp
-                  <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </Link>
-            </motion.div>
-          </motion.div>
-
-          {/* Image side */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative hidden lg:block"
-          >
-            <div className="relative rounded-2xl overflow-hidden aspect-[16/10] shadow-2xl">
-              <img
-                src="/images/murals/bamp-camp-kids-painting.webp"
-                alt="Youth creating murals at BAMP Camp"
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
-            {/* Floating badge */}
-            <div className="absolute -bottom-5 -left-5 bg-bamp-gold rounded-2xl px-5 py-4 shadow-2xl">
-              <p className="font-accent text-4xl text-bamp-charcoal leading-none">Mural Arts</p>
-              <p className="font-accent text-base text-bamp-charcoal mt-1 leading-none">for the youth</p>
-            </div>
-          </motion.div>
         </div>
       </div>
     </section>
@@ -808,12 +742,44 @@ const WhoItsFor = () => {
   );
 };
 
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "NonprofitOrganization",
+  name: "Bay Area Mural Program",
+  alternateName: "BAMP",
+  url: "https://thebamp.org",
+  logo: "https://thebamp.org/bamp-logo.png",
+  description:
+    "Award-winning nonprofit public art organization delivering large-scale murals for communities, schools, and partners across the Bay Area and beyond.",
+  areaServed: "Bay Area, California",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Oakland",
+    addressRegion: "CA",
+    addressCountry: "US",
+  },
+  sameAs: [
+    "https://www.instagram.com/bamp_art",
+    "https://www.youtube.com/@UrbanArtistTalk",
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    email: "camp@thebamp.org",
+    contactType: "customer service",
+  },
+};
+
 // Main Index Page
 const Index = () => {
   return (
     <>
+      <SEO
+        title="Bay Area Mural Program | Public Art & Community Murals in Oakland, CA"
+        description="BAMP is an award-winning nonprofit delivering large-scale murals for communities, schools, and brands across the Bay Area. Partners include the Golden State Warriors, Rakuten, and YMCA."
+        canonical="/"
+        schema={organizationSchema}
+      />
       <Hero />
-      <BampCampSection />
       <AboutSection />
       <Partners />
       <FeaturedWork />

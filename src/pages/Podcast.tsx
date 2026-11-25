@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { Mic, Play, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHero from "@/components/PageHero";
+import SEO from "@/components/SEO";
 
 interface TeamMember {
   name: string;
@@ -42,6 +43,11 @@ const guests: Guest[] = [
 const Podcast = () => {
   return (
     <>
+      <SEO
+        title="Urban Artist Talk Podcast | Conversations with Muralists & Artists | BAMP"
+        description="Listen to the Urban Artist Talk podcast — exclusive interviews with muralists, community artists, and creative leaders shaping the Bay Area arts scene and beyond."
+        canonical="/podcast"
+      />
       <PageHero
         title="Urban Artist Talk"
         subtitle="The Podcast"

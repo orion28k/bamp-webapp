@@ -2,6 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Instagram } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import SEO from "@/components/SEO";
 
 interface TeamMember {
   name: string;
@@ -44,73 +45,73 @@ const artists: TeamMember[] = [
   {
     name: "Rachel Wolfe-Goldsmith",
     role: "Creative Director",
-    image: "/images/no-pic.png",
+    image: "/images/team/rachel-wolfe-goldsmith.png",
     instagram: "https://www.instagram.com/rachelwolfepack/",
   },
   {
     name: '"Rtystk" Derrick Shavers',
     role: "Field Operations Director",
-    image: "/images/no-pic.png",
+    image: "/images/team/rtystk.png",
     instagram: "https://www.instagram.com/rtystk/",
   },
   {
     name: "Timothy B.",
     role: "Lead Artist",
-    image: "/images/no-pic.png",
+    image: "/images/team/timothy-b.png",
     instagram: "https://www.instagram.com/timothyb_art/",
   },
   {
     name: "Zoe Boston",
     role: "Lead Artist",
-    image: "/images/no-pic.png",
+    image: "/images/team/zoe-boston.png",
     instagram: "https://www.instagram.com/zoeadiahboston/",
   },
   {
     name: 'Ignacia',
     role: "Artist",
-    image: "/images/no-pic.png",
+    image: "/images/team/ignacia.png",
     instagram: "https://www.instagram.com/djignacia/",
   },
   {
     name: "Nyia Garrett",
     role: "Artist",
-    image: "/images/no-pic.png",
+    image: "/images/team/nyia-garrett.png",
     instagram: "https://www.instagram.com/nyialuna/",
   },
   {
     name: "Corbrae Smith",
     role: "Artist",
-    image: "/images/no-pic.png",
+    image: "/images/team/corbrae-smith.png",
     instagram: "https://www.instagram.com/hellafutures/",
   },
   {
     name: "Sierra Salome",
     role: "Artist",
-    image: "/images/no-pic.png",
+    image: "/images/team/sierra-salome.png",
     instagram: "https://www.instagram.com/reak.knitta/",
   },
   {
     name: "Forced2Fly",
     role: "Artist",
-    image: "/images/no-pic.png",
+    image: "/images/team/forced2fly.png",
     instagram: "https://www.instagram.com/forced2fly/",
   },
   {
     name: "Adisa Davis",
     role: "Artist",
-    image: "/images/no-pic.png",
+    image: "/images/team/adisa-davis.png",
     instagram: "https://www.instagram.com/adisa_ayo/",
   },
   {
     name: "Kalani Ware",
     role: "Artist",
-    image: "/images/no-pic.png",
+    image: "/images/team/kalani-ware.png",
     instagram: "https://www.instagram.com/kalaniware/",
   },
   {
     name: 'Shido',
     role: "Artist",
-    image: "/images/no-pic.png",
+    image: "/images/team/shido.png",
     instagram: "https://www.instagram.com/artbyshido/",
   },
 ];
@@ -141,6 +142,11 @@ const boardMembers: TeamMember[] = [
 const OurTeam = () => {
   return (
     <>
+      <SEO
+        title="Our Team | Artists, Leaders & Board Members | BAMP"
+        description="Meet the talented artists, dedicated leaders, and visionary board members who make the Bay Area Mural Program's mission possible."
+        canonical="/ourteam"
+      />
       <PageHero
         title="Our Team"
         subtitle="Meet The People"
@@ -190,7 +196,7 @@ const TeamMemberCard = ({ member, index, isInView, showInstagram = false }: Team
           <img
             src={member.image}
             alt={member.name}
-            className={`object-cover ${member.image === "/images/no-pic.png" ? "w-[90%] h-[90%] m-auto rounded-2xl" : "w-full h-full"}`}
+            className="object-cover w-full h-full"
             style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
             onError={() => setImageError(true)}
           />

@@ -4,10 +4,16 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Heart, Users, Target, Eye, Paintbrush, MapPin, HandHeart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHero from "@/components/PageHero";
+import SEO from "@/components/SEO";
 
 const About = () => {
   return (
     <>
+      <SEO
+        title="About BAMP | Bay Area Mural Program"
+        description="Learn about BAMP's mission, team, and 10+ years of community-driven public art in Oakland and the Bay Area. 100+ murals completed, 30+ communities served."
+        canonical="/about"
+      />
       <PageHero
         title="About BAMP"
         subtitle="Our Story"
@@ -72,11 +78,12 @@ const StorySection = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="relative"
           >
-            <div className="relative rounded-2xl overflow-hidden">
+            <div className="relative rounded-2xl overflow-hidden aspect-[4/3]">
               <img
                 src="/images/murals/art-as-a-lifelong-path.png"
-                alt="BAMP artists at work"
-                className="w-full h-auto"
+                alt="BAMP artists at work on a large-scale mural in Oakland, CA"
+                loading="lazy"
+                className="w-full h-full object-cover"
               />
             </div>
             <div className="absolute -bottom-8 -left-8 w-48 h-48 bg-primary/20 rounded-2xl -z-10" />
@@ -282,6 +289,7 @@ const TeamSection = () => {
                 <img
                   src={member.image}
                   alt={member.name}
+                  loading="lazy"
                   className="w-full aspect-square object-cover"
                   style={member.imagePosition ? { objectPosition: member.imagePosition } : undefined}
                 />

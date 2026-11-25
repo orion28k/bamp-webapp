@@ -4,10 +4,16 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Heart, Paintbrush, Users, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHero from "@/components/PageHero";
+import SEO from "@/components/SEO";
 
 const Donate = () => {
   return (
     <>
+      <SEO
+        title="Donate | Support Public Art in Oakland | BAMP"
+        description="Support BAMP's mission to bring large-scale public art to Oakland schools, communities, and public spaces. BAMP is a 501(c)(3) nonprofit — all donations are fully tax-deductible."
+        canonical="/donate"
+      />
       <PageHero
         title="Support BAMP"
         subtitle="Make an Impact"

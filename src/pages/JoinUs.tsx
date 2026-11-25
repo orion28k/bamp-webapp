@@ -9,12 +9,18 @@ import {
   HandHeart,
 } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import SEO from "@/components/SEO";
 
 /* ─── MAIN PAGE ───────────────────────────────────────────────────── */
 
 const JoinUs = () => {
   return (
     <>
+      <SEO
+        title="Join the BAMP Community | Volunteer, Connect & Get Involved | BAMP"
+        description="Stay connected with BAMP, volunteer your time, or work alongside professional artists on real public art projects in Oakland and the Bay Area. There's a place for you here."
+        canonical="/join-us"
+      />
       <PageHero
         title="Join Us"
         subtitle="Get Involved"
@@ -23,10 +29,10 @@ const JoinUs = () => {
         imagePosition="center top"
         breadcrumbs={[{ label: "Join Us", href: "/join-us" }]}
       />
+      <NewsletterFormSection />
       <WhyJoinSection />
       <IntroSection />
       <VolunteerSection />
-      <NewsletterFormSection />
     </>
   );
 };
@@ -60,7 +66,7 @@ const WhyJoinSection = () => {
       icon: Mail,
       title: "Direct Access",
       description:
-        "Receive news straight from the BAMP team — no noise, just meaningful updates.",
+        "Receive news straight from the BAMP team. No noise, just meaningful updates.",
     },
   ];
 
@@ -92,7 +98,11 @@ const WhyJoinSection = () => {
               initial={{ opacity: 0, y: 40 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-muted rounded-2xl p-8 text-center"
+              whileHover={{ y: -8, transition: { type: "spring", stiffness: 300, damping: 20 } }}
+              onClick={() =>
+                document.getElementById("newsletter-form")?.scrollIntoView({ behavior: "smooth" })
+              }
+              className="bg-muted rounded-2xl p-8 text-center cursor-pointer"
             >
               <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-5">
                 <item.icon className="w-7 h-7 text-primary" />
@@ -119,7 +129,7 @@ const NewsletterFormSection = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="bg-white py-24">
+    <section id="newsletter-form" ref={ref} className="bg-white py-24">
       <div className="container mx-auto px-4 md:px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
