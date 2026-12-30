@@ -27,6 +27,29 @@ interface HeroSlide {
 
 const heroSlides: HeroSlide[] = [
   {
+    id: "bamp",
+    bg: "/images/heroes/mural-tour-downtown-oakland.jpg",
+    bgPosition: "90% top",
+    bgAlt: "A guide in a colorful jacket leading a group past murals in downtown Oakland",
+    titleLine1: "We Are The",
+    titleGradient: "Bay Area",
+    titleLine3: "Mural Program",
+    description:
+      "The Bay Area Mural Program is an award-winning nonprofit public art organization delivering large-scale murals for communities, schools, and partners across the Bay Area and beyond.",
+    ctas: [{ label: "Featured Stories", href: "/featured-stories" }],
+  },
+  {
+    id: "donors",
+    bg: "/images/heroes/donors-thank-you.jpg",
+    bgPosition: "center top",
+    bgAlt: "BAMP supporters gathered in downtown Oakland in front of a Stephen Curry mural",
+    titleLine1: "Thanks to",
+    titleGradient: "Our Donors",
+    description:
+      "Your generosity brings public art to life across the Bay Area. Thank you for supporting our artists, our youth, and our communities.",
+    ctas: [{ label: "Donate", href: "/donate" }],
+  },
+  {
     id: "valkyries",
     bg: "/images/murals/sports-illuminaries-valkyries.png",
     bgPosition: "center center",
@@ -54,19 +77,6 @@ const heroSlides: HeroSlide[] = [
     description:
       "Oakland's Art. Oakland's Impact. Our Community. Help us bring back the gala celebrating the artists and organizers making a lasting impact through public art.",
     ctas: [{ label: "Learn More", href: "/gala" }],
-  },
-  {
-    id: "bamp",
-    bg: "/images/heroes/21964FB4-DC59-4088-888E-4F4B631B9145.jpeg",
-    bgPosition: "center center",
-    bgAlt: "BAMP artists painting a large-scale community mural in Oakland, CA",
-    flipBg: true,
-    titleLine1: "We Are The",
-    titleGradient: "Bay Area",
-    titleLine3: "Mural Program",
-    description:
-      "The Bay Area Mural Program is an award-winning nonprofit public art organization delivering large-scale murals for communities, schools, and partners across the Bay Area and beyond.",
-    ctas: [{ label: "Featured Stories", href: "/featured-stories" }],
   },
   {
     id: "gallery",
